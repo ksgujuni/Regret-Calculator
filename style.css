@@ -1,0 +1,516 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+    color: #fff;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 280px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    overflow-y: auto;
+
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+
+    padding: 25px;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.logo h2 {
+    color: #facc15;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.sidebar ul li i {
+    margin-right: 10px;
+}
+
+.sidebar ul li:hover {
+    background: #facc15;
+    color: #000;
+    transform: translateX(8px);
+}
+
+/* Main Content */
+
+.main-content {
+    margin-left: 280px;
+    width: calc(100% - 280px);
+    padding: 40px;
+}
+
+/* Sections */
+
+.section {
+    display: none;
+    animation: fadeIn .5s ease;
+}
+
+.section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hero */
+
+.hero {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+    color: #facc15;
+}
+
+.hero p {
+    color: #d1d5db;
+    margin-bottom: 25px;
+}
+
+.hero button {
+    padding: 14px 30px;
+    border: none;
+    border-radius: 12px;
+    background: #facc15;
+    color: #000;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Headings */
+
+h1 {
+    margin-bottom: 25px;
+    color: #facc15;
+}
+
+/* Quote Box */
+
+.quote-box {
+    margin-top: 25px;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 25px;
+    border-radius: 20px;
+}
+
+.quote-box h3 {
+    margin-bottom: 10px;
+}
+
+/* Input Card */
+
+.input-card {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 25px;
+    border-radius: 20px;
+    max-width: 700px;
+}
+
+.input-card label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 8px;
+}
+
+.input-card input {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    outline: none;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.input-card button {
+    margin-top: 15px;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 12px;
+    background: #facc15;
+    color: #000;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Results */
+
+.result-box {
+    margin-top: 20px;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 20px;
+    border-radius: 20px;
+    min-height: 80px;
+}
+
+/* Dashboard */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card h2 {
+    color: #facc15;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+/* Chart */
+
+.chart-container {
+    margin-top: 30px;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 25px;
+    border-radius: 20px;
+}
+
+canvas {
+    width: 100% !important;
+}
+
+/* Reality Check */
+
+.score-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.score-card {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.score-card h2 {
+    font-size: 40px;
+    color: #facc15;
+}
+
+.warning-box {
+    margin-top: 25px;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 25px;
+    border-radius: 20px;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #facc15;
+    border-radius: 10px;
+}
+
+/* Responsive */
+
+@media(max-width:900px) {
+
+    .sidebar {
+        width: 90px;
+    }
+
+    .logo h2 {
+        display: none;
+    }
+
+    .sidebar ul li {
+        text-align: center;
+    }
+
+    .sidebar ul li i {
+        margin-right: 0;
+    }
+
+    .main-content {
+        margin-left: 90px;
+        width: calc(100% - 90px);
+    }
+
+}
+
+@media(max-width:600px) {
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+}
+
+html {
+    font-size: 18px;
+}
+
+body {
+    zoom: 1.08;
+}
+
+.hero h1 {
+    font-size: 55px;
+    font-weight: 700;
+}
+
+.main-content {
+    padding: 60px;
+}
+
+.input-card input {
+    padding: 18px;
+    font-size: 17px;
+}
+
+.input-card button {
+    padding: 16px 32px;
+    font-size: 17px;
+}
+
+.chart-container {
+    width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.chart-wrapper {
+    width: 350px;
+    height: 350px;
+    margin: auto;
+}
+
+canvas {
+    max-width: 350px !important;
+    max-height: 350px !important;
+}
+
+
+html {
+    font-size: 20px;
+}
+
+body {
+    zoom: 1.15;
+}
+
+.hero h1 {
+    font-size: 65px !important;
+}
+
+h1 {
+    font-size: 42px;
+}
+
+.input-card {
+    max-width: 900px;
+    padding: 35px;
+}
+
+.input-card input {
+    font-size: 20px;
+    padding: 20px;
+}
+
+.input-card button {
+    font-size: 20px;
+    padding: 18px 35px;
+}
+
+.card {
+    padding: 35px;
+}
+
+.card h2 {
+    font-size: 45px;
+}
+
+.chart-container {
+    width: 650px !important;
+}
+
+.chart-wrapper {
+    width: 420px !important;
+    height: 420px !important;
+}
+
+/* ===== BIGGER UI ===== */
+
+html {
+    font-size: 35px;
+}
+
+body {
+    zoom: 1.25;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 350px;
+}
+
+.sidebar ul li {
+    font-size: 24px;
+    padding: 35px;
+}
+
+.logo h2 {
+    font-size: 38px;
+}
+
+/* Main Content */
+
+.main-content {
+    margin-left: 350px;
+    width: calc(100% - 350px);
+    padding: 80px;
+}
+
+/* Headings */
+
+h1 {
+    font-size: 52px;
+}
+
+.hero h1 {
+    font-size: 72px;
+}
+
+.hero p {
+    font-size: 24px;
+}
+
+.hero button {
+    font-size: 22px;
+    padding: 18px 35px;
+}
+
+/* Cards */
+
+.input-card {
+    max-width: 1000px;
+    padding: 40px;
+}
+
+.input-card label {
+    font-size: 22px;
+}
+
+.input-card input {
+    font-size: 22px;
+    padding: 22px;
+}
+
+.input-card button {
+    font-size: 22px;
+    padding: 18px 35px;
+}
+
+.result-box {
+    font-size: 22px;
+    padding: 30px;
+}
+
+/* Dashboard */
+
+.card {
+    padding: 30px;
+}
+
+.card h2 {
+    font-size: 55px;
+}
+
+.card p {
+    font-size: 22px;
+}
+
+/* Reality Check */
+
+.score-card h2 {
+    font-size: 70px;
+}
+
+.score-card p {
+    font-size: 22px;
+}
+
+.warning-box {
+    font-size: 30px;
+}
+
+/* Chart */
+
+.chart-container {
+    width: 800px !important;
+}
+
+.chart-wrapper {
+    width: 400px !important;
+    height: 400px !important;
+}

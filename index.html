@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regret Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>⏳ Regret Calculator</h2>
+        </div>
+
+        <ul>
+
+            <li onclick="showSection('home')">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </li>
+
+            <li onclick="showSection('social')">
+                <i class="fa-brands fa-instagram"></i>
+                Social Media
+            </li>
+
+            <li onclick="showSection('gaming')">
+                <i class="fa-solid fa-gamepad"></i>
+                Gaming
+            </li>
+
+            <li onclick="showSection('sleep')">
+                <i class="fa-solid fa-bed"></i>
+                Sleep Analyzer
+            </li>
+
+            <li onclick="showSection('study')">
+                <i class="fa-solid fa-book"></i>
+                Study Opportunity
+            </li>
+
+            <li onclick="showSection('money')">
+                <i class="fa-solid fa-money-bill"></i>
+                Money Opportunity
+            </li>
+
+            <li onclick="showSection('goal')">
+                <i class="fa-solid fa-bullseye"></i>
+                Goal Delay
+            </li>
+
+            <li onclick="showSection('dashboard')">
+                <i class="fa-solid fa-chart-pie"></i>
+                Dashboard
+            </li>
+
+            <li onclick="showSection('reality')">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                Reality Check
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <!-- HOME -->
+
+        <section id="home" class="section active">
+
+            <div class="hero">
+
+                <h1>How Much Time Are You Losing?</h1>
+
+                <p>
+                    Convert your daily habits into yearly
+                    time loss, missed opportunities and
+                    productivity insights.
+                </p>
+
+                <button onclick="showSection('social')">
+                    Start Analysis
+                </button>
+
+            </div>
+
+            <div class="quote-box">
+
+                <h3>Quote of the Day</h3>
+
+                <p id="quoteText">
+                    Lost time is never found again.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- SOCIAL MEDIA -->
+
+        <section id="social" class="section">
+
+            <h1>Social Media Calculator</h1>
+
+            <div class="input-card">
+
+                <label>Instagram Hours / Day</label>
+
+                <input type="number" id="instagramHours" placeholder="Example: 3">
+
+                <label>YouTube Hours / Day</label>
+
+                <input type="number" id="youtubeHours" placeholder="Example: 2">
+
+                <button onclick="calculateSocial()">
+                    Calculate
+                </button>
+
+            </div>
+
+            <div id="socialResult" class="result-box">
+            </div>
+
+        </section>
+
+        <!-- GAMING -->
+
+        <section id="gaming" class="section">
+
+            <h1>Gaming Calculator</h1>
+
+            <div class="input-card">
+
+                <label>Gaming Hours / Day</label>
+
+                <input type="number" id="gamingHours" placeholder="Example: 4">
+
+                <button onclick="calculateGaming()">
+                    Calculate
+                </button>
+
+            </div>
+
+            <div id="gamingResult" class="result-box">
+            </div>
+
+        </section>
+
+        <!-- SLEEP -->
+
+        <section id="sleep" class="section">
+
+            <h1>Sleep Analyzer</h1>
+
+            <div class="input-card">
+
+                <label>Sleep Hours / Day</label>
+
+                <input type="number" id="sleepHours" placeholder="Example: 5">
+
+                <button onclick="analyzeSleep()">
+                    Analyze
+                </button>
+
+            </div>
+
+            <div id="sleepResult" class="result-box">
+            </div>
+
+        </section>
+
+        <!-- STUDY OPPORTUNITY -->
+
+        <section id="study" class="section">
+
+            <h1>Study Opportunity Calculator</h1>
+
+            <div class="input-card">
+
+                <label>Hours You Could Work</label>
+
+                <input type="number" id="studyHours" placeholder="Example: 3">
+
+                <button onclick="calculateStudyOpportunity()">
+                    Calculate
+                </button>
+
+            </div>
+
+            <div id="studyResult" class="result-box">
+            </div>
+
+        </section>
+
+        <!-- MONEY -->
+
+        <section id="money" class="section">
+
+            <h1>Money Opportunity Calculator</h1>
+
+            <div class="input-card">
+
+                <label>Hours You Could Work Per Day</label>
+
+                <input type="number" id="moneyHours" placeholder="Example: 5">
+
+                <label>Earning Per Hour (₹)</label>
+
+                <input type="number" id="hourRate" placeholder="Example: 100">
+
+                <button onclick="calculateMoneyLoss()">
+                    Calculate
+                </button>
+
+            </div>
+
+            <div id="moneyResult" class="result-box">
+            </div>
+
+        </section>
+
+        <!-- GOAL DELAY -->
+
+        <section id="goal" class="section">
+
+            <h1>Goal Delay Calculator</h1>
+
+            <div class="input-card">
+
+                <label>Goal Name</label>
+
+                <input type="text" id="goalName" placeholder="Example: Learn JavaScript">
+
+                <label>Hours You Could Work Per Day</label>
+
+                <input type="number" id="goalHours" placeholder="Example: 5">
+
+                <button onclick="calculateGoalDelay()">
+                    Calculate
+                </button>
+
+            </div>
+
+            <div id="goalResult" class="result-box">
+            </div>
+
+        </section>
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard" class="section">
+
+            <h1>Productivity Dashboard</h1>
+
+            <div class="dashboard-cards">
+
+                <div class="card">
+                    <h2 id="totalHours">0</h2>
+                    <p>Total Wasted Hours</p>
+                </div>
+
+                <div class="card">
+                    <h2 id="lostDays">0</h2>
+                    <p>Lost Days</p>
+                </div>
+
+                <div class="card">
+                    <h2 id="lostMoney">₹0</h2>
+                    <p>Potential Lost Money</p>
+                </div>
+
+            </div>
+
+            <div class="chart-container">
+
+                <h2>Yearly Productivity Overview</h2>
+
+                <div class="chart-wrapper">
+
+                    <canvas id="productivityChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- REALITY CHECK -->
+
+        <section id="reality" class="section">
+
+            <h1>Reality Check</h1>
+
+            <div class="score-container">
+
+                <div class="score-card">
+
+                    <h2 id="disciplineScore">
+                        0%
+                    </h2>
+
+                    <p>Discipline Score</p>
+
+                </div>
+
+                <div class="score-card">
+
+                    <h2 id="focusScore">
+                        0%
+                    </h2>
+
+                    <p>Focus Score</p>
+
+                </div>
+
+                <div class="score-card">
+
+                    <h2 id="productivityScore">
+                        0%
+                    </h2>
+
+                    <p>Productivity Score</p>
+
+                </div>
+
+            </div>
+
+            <div class="warning-box">
+
+                <h3>Your Reality Report</h3>
+
+                <p id="realityMessage">
+                    Complete calculations to view your report.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Chart.js -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- JS -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
